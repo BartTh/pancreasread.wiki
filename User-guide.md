@@ -9,19 +9,27 @@ The user manual consists of two parts, acquiring access to the virtual machine, 
 In order to use the pancreatic analysis tool there are certain steps to be followed:
 
 1. Use Google Chrome to continue the following steps
-1. Login to the [google cloud platform](https://console.cloud.google.com/compute/) with the pancreasanalyse account
-1. Start the instance by clicking on the three vertical dots to the far right of the instance name
-1. Click the option `Begin` from the drop down menu that appears
-1. Wait for the virtual machine to be ready
-1. Connect to the virtual machine by clicking `SSH`
-1. When the command line interface appears (linux) type the following:
+1. Login to the [google cloud platform](https://console.cloud.google.com/compute/) with the pancreasanalyse account \
+PIC
+1. Start the instance by clicking on the three vertical dots to the far right of the instance name \
+PIC
+1. Click the option `Begin` from the drop down menu that appears \
+PIC
+1. Wait for the virtual machine to be ready \ 
+2 PICs
+1. Connect to the virtual machine by clicking `SSH` \
+PIC
+1. When the command line interface appears (linux) type the following: \
+PIC
   > screen
-8. Press spacebar to clear the screen help and type:
-  > cd flask_app;
-  > gunicorn -t 400 hello:app
-9. Close the command line interface, confirm exit when prompt appears
-10. Navigate to the external IP address by clicking `external address` left of SSH mentioned in step 4
-11. Upload a scan that has been converted to the .nii.gz format
+8. Press spacebar to clear the screen help and type: \
+PIC
+  > cd flask_app; gunicorn -t 400 hello:app
+9. Close the command line interface, confirm exit when prompt appears \
+PIC
+10. Navigate to the external IP address by clicking `external address` left of SSH mentioned in step 4 \ 
+PIC
+11. Upload a scan that has been converted to the .nii.gz format (section 1.2)
 12. When the upload is finished, press `Continue` to continue
 13. Go back to the main page when the last line reads 'RETURN TO MAIN PAGE AND PRESS VIEW'
 14. Press 'view' to view the segmentation visualization and volume estimation (cm^3)
