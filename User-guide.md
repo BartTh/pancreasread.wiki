@@ -15,7 +15,7 @@ PIC
 1. Click the option `Begin` from the drop down menu that appears \
 PIC
 1. Wait for the virtual machine to be ready \ 
-2 PICs
+twee PICs
 1. Connect to the virtual machine by clicking `SSH` \
 ![](https://github.com/BartTh/pancreasread/blob/master/images/sshConnect.png)
 1. When the command line interface appears (linux) type the following: \
