@@ -54,11 +54,10 @@ PIC
 1. Connect to the VM by following step 1 - 7 from section 1.1
 
 1. When connected to the virtual machine by means of `screen` run the following commands:
-> gsutil -m cp -r gs://pancdata/labels/ data/newData/ \
-gsutil -m cp -r gs://pancdata/scans/ data/newData/ 
+> gsutil -m cp -r gs://pancdata/labels/ data/newData/; gsutil -m cp -r gs://pancdata/scans/ data/newData/ 
 
 5. Both the scans and label files need specific names, scans are to be named `Scanxxxx.nii` and labels `Labelxxxx.nii`. A script to make this easier can be run by executing the following commands:
-> cd data; nano renameFilesInFolder.py \
+> cd data; nano renameFilesInFolder.py 
 
 6. The script that is open now allows for changing of the names in the folders `labels` and `scans`, depending on the names of the files some changes have to be made.
 PIC
