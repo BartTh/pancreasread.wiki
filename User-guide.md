@@ -82,26 +82,28 @@ When more data is available, the network can be retrained with this larger datas
 
 1. Connect to the VM by following step 1 - 7 from section 1.1
 
-1. When connected to the virtual machine by means of `screen` run the following commands:
+1. When connected to the virtual machine by means of `screen` run the following commands to copy the data from the bucket to the VM:
 > gsutil -m cp -r gs://pancdata/labels/ data/newData/; gsutil -m cp -r gs://pancdata/scans/ data/newData/ 
 
 5. Both the scans and label files need specific names, scans are to be named `Scanxxxx.nii` and labels `Labelxxxx.nii`. A script to make this easier can be run by executing the following commands:
 > cd data; nano renameFilesInFolder.py 
 
-6. The script that is open now allows for changing of the names in the folders `labels` and `scans`, depending on the names of the files some changes have to be made.
-PIC
+This will open the following python script:
+![](https://github.com/BartTh/pancreasread/blob/master/images/renameFilesInFolder.png)
 
-7. When proper replacements of names have been entered, the script can be run by executing:
+Depending on the names of the scans and labels alterations have to be made. In this example `Pancreas_PANCREAS_` will be changed to `Scan` in all of the filenames in the scan folder. I.E. `Pancreas_PANCREAS_0001.nii.gz` will be changed to `Scan0001.nii.gz`. `Pancreas_PANCREAS_0001seg.nii.gz` would be converted to Scan0001segs.nii.gz, because of the `"seg" : "segs"`. The same holds for changing of the label names, `Pancreas` is changed to `Label` and `seg` will be removed if this would appear in a filename. Remember that the correct filenames have to be in the format `Scan**xxxx**.nii` and `Label**xxxx**.nii` with **xxxx** as the patient number.
+
+6. When proper replacements of names have been entered, the script can be run by executing:
 > python3 renameFilesInFolder.py 
 
-8. To allow training of the network, the `.nii.gz` files have to be converted to `.npy`, this is achieved by running the following command:
+7. To allow training of the network, the `.nii.gz` files have to be converted to `.npy`, this is achieved by running the following command:
 > python3 nii2npy.py 
 
-9. When conversion has finished, training of the network can commence. Primarily, tf-record files are created to guarantee efficient processing of data from the RAM to the GPU RAM. When this is finished, training will automatically start when running these commands:
+8. When conversion has finished, training of the network can commence. Primarily, tf-record files are created to guarantee efficient processing of data from the RAM to the GPU RAM. When this is finished, training will automatically start when running these commands:
 
 > python3 ~/igor2/bin/cumed-build-tfrecords ~/data/MULTI_metadata.json ~/results/tfrecords --dimension 16 64 64 --channel CT --num-instances 3000 --num-classes 2; python3 ~/igor2/bin/create-folds ~/results/tfrecords/metadata.json ~/results/tfrecords/metadata ~/results/antwoord/ --hyperparameters ~/data/cumed-hyperparameters.json --num-folds 5; python3 ~/igor2/bin/cumed-train ~/results/tfrecords/metadata.fold-01.json --save-interval 2000
 
-10. Open a new screen window (Ctrl + a, then c) and run:
-> tensorboard --logdir=/home/bartrthomson/results/antwoord/fold-01/tensorboard --port 6006
+9. Open a new screen window (Ctrl + a, then c) and run:
+> tensorboard --logdir=~/results/antwoord/fold-01/tensorboard --port 6006
 
-11. Navigate to the external ip-address:6006
+10. Navigate to the external ip-address:6006
