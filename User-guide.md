@@ -48,7 +48,7 @@ PIC
 
 15. Adjust settings to preference
 
-16. **Stop** the instance by clicking on the three vertical dots to the far right of the instance name when finished, otherwise costs are calculated!
+16. **Stop the instance** by clicking on the three vertical dots to the far right of the instance name when finished, otherwise costs are calculated!
 
 1.2 Convert the scans to .nii.gz
 -----
