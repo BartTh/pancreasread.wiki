@@ -1,4 +1,4 @@
-Pancreasread user manual
+User manual
 =====
 
 The user manual consists of two parts, acquiring access to the virtual machine, converting a scan to the `.nii.gz` format and training a network from scratch
@@ -38,13 +38,16 @@ PIC
 10. Navigate to the external IP address by clicking `external address` left of SSH mentioned in step 4 \ 
 ![](https://github.com/BartTh/pancreasread/blob/master/images/ipConnect.png)
 
-11. Upload a scan that has been converted to the .nii.gz format (section 1.2)
+11. Upload a scan that has been converted to the `.nii.gz` format (section 1.2)
+![](https://github.com/BartTh/pancreasread/blob/master/images/interfaceUpload.png)
 
 12. When the upload is finished, press `Continue` to continue
+![](https://github.com/BartTh/pancreasread/blob/master/images/interfaceUpload1.png)
 
 13. Go back to the main page when the last line reads 'RETURN TO MAIN PAGE AND PRESS VIEW'
 
 14. Press 'view' to view the segmentation visualization and volume estimation (cm^3)
+![](https://github.com/BartTh/pancreasread/blob/master/images/interfaceUpload2.png)
 
 15. Adjust settings to preference
 
