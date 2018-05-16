@@ -57,10 +57,15 @@ Scans generated in the clinic are saved as DICOM files and contain personal pati
 
 1. [Download](https://nl.mathworks.com/matlabcentral/mlc-downloads/downloads/submissions/42997/versions/92/download/zip) the Matlab DICOM to NifTi converter
 1. Extract the file `dicm2nii.m` to a folder of choice and open it with Matlab
-1. Run the file by pressing `F5`, when prompted click `Add to Path`
-1. Browse the folder or files by means of the DICOM to NifTi converter that popped up
+1. Run the file by pressing `F5` or by pressing the green `Run button`, when prompted click `Add to Path`
+![](https://github.com/BartTh/pancreasread/blob/master/images/dicm2niiStart.png)
+![](https://github.com/BartTh/pancreasread/blob/master/images/dicm2niiA2P.png)
+1. Browse the folder (possibly containing sub folders with .dcm files) or files by means of the DICOM to NifTi converter that popped up
+![](https://github.com/BartTh/pancreasread/blob/master/images/dicm2niiFolder.png)
 1. Determine the output folder by pressing `Result folder`
+![](https://github.com/BartTh/pancreasread/blob/master/images/dicm2niiResultFolder.png)
 1. Select `.nii` as output format and tick `Compress` and `SPM 3D`
+![](https://github.com/BartTh/pancreasread/blob/master/images/dicm2niiCompress.png)
 1. In the preferences box tick the following: `Left-hand storage` and `Use parfor if needed`
 1. When the form is filled out, press `Start conversion`
 1. These files can then be uploaded to webpage under the static IP adress described in step 8. Of the previous section
