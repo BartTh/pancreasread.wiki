@@ -45,6 +45,7 @@ PIC
 ![](https://github.com/BartTh/pancreasread/blob/master/images/interfaceUpload1.png)
 
 13. Go back to the main page when the last line reads 'RETURN TO MAIN PAGE AND PRESS VIEW'
+![](https://github.com/BartTh/pancreasread/blob/master/images/save%20stream.png)
 
 14. Press 'view' to view the segmentation visualization and volume estimation (cm^3)
 ![](https://github.com/BartTh/pancreasread/blob/master/images/interfaceUpload2.png)
