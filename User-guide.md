@@ -91,7 +91,10 @@ When more data is available, the network can be retrained with this larger datas
 This will open the following python script:
 ![](https://github.com/BartTh/pancreasread/blob/master/images/renameFilesInFolder.png)
 
-Depending on the names of the scans and labels alterations have to be made. In this example `Pancreas_PANCREAS_` will be changed to `Scan` in all of the filenames in the scan folder. I.E. `Pancreas_PANCREAS_0001.nii.gz` will be changed to `Scan0001.nii.gz`. `Pancreas_PANCREAS_0001seg.nii.gz` would be converted to Scan0001segs.nii.gz, because of the `"seg" : "segs"`. The same holds for changing of the label names, `Pancreas` is changed to `Label` and `seg` will be removed if this would appear in a filename. Remember that the correct filenames have to be in the format `Scan**xxxx**.nii` and `Label**xxxx**.nii` with **xxxx** as the patient number.
+Depending on the names of the scans and labels alterations have to be made. In this example `Pancreas_PANCREAS_` will be changed to `Scan` in all of the filenames in the scan folder. I.E. `Pancreas_PANCREAS_0001.nii.gz` will be changed to `Scan0001.nii.gz`. `Pancreas_PANCREAS_0001seg.nii.gz` would be converted to Scan0001segs.nii.gz, because of the `"seg" : "segs"`. The same holds for changing of the label names, `Pancreas` is changed to `Label` and `seg` will be removed if this would appear in a filename. Remember that the correct filenames have to be in the format `Scan**xxxx**.nii` and `Label**xxxx**.nii` with **xxxx** as the patient number. The user can move with the arrow keys and type as normal, when finished press `Ctrl + X` to close and save. The user is prompted to store the changes, confirm with `y` and press `enter`.
+
+![](https://github.com/BartTh/pancreasread/blob/master/images/renameFilesInFolderSave1.png)
+![](https://github.com/BartTh/pancreasread/blob/master/images/renameFilesInFolderSave2.png)
 
 6. When proper replacements of names have been entered, the script can be run by executing:
 > python3 renameFilesInFolder.py 
@@ -106,4 +109,4 @@ Depending on the names of the scans and labels alterations have to be made. In t
 9. Open a new screen window (Ctrl + a, then c) and run:
 > tensorboard --logdir=~/results/antwoord/fold-01/tensorboard --port 6006
 
-10. Navigate to the external ip-address:6006
+10. Navigate to the external ip-address:6006 in the Google chrome browser
