@@ -109,4 +109,4 @@ Depending on the names of the scans and labels alterations have to be made. In t
 9. Open a new screen window (Ctrl + a, then c) and run:
 > tensorboard --logdir=~/results/antwoord/fold-01/tensorboard --port 6006
 
-10. Navigate to the external ip-address:6006 in the Google chrome browser
+10. Navigate to the external ip-address:6006 (section 1.1, step 10, in this example `http://35.231.67.46:6006`) in the Google chrome browser to view the TensorBoard progress
