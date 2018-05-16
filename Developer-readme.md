@@ -44,4 +44,6 @@ Note: other zones are possible for usage of Tesla P100 GPUs, however us zones do
 	pip3 install sklearn \  
 	pip3 install tensorflow-gpu==1.4
 
-9. Copy folder `HULK/HJHUISMAN/pancreasread` from the hulk disk
+9. SETUP nginx, gunicorn
+
+10. Copy folder `HULK/HJHUISMAN/pancreasread` from the hulk disk
