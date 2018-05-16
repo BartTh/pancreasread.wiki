@@ -76,8 +76,10 @@ Scans generated in the clinic are saved as DICOM files and contain personal pati
 When more data is available, the network can be retrained with this larger dataset in order to improve segmentation performance. This section describes how the data should be formatted and where it should be stored for training of the network. The newly acquired data (DICOM) can be processed to `.nii.gz` in a similar manner as processing new scans described in section 1.2. When the new data has been converted to `.nii.gz` the following steps are to be followed:
 
 1. It is important that the new scans are ordered in a folder `scans` and `labels`, containing the scans and labels respectively. \
-PIC
+![](https://github.com/BartTh/pancreasread/blob/master/images/uploadBucket.png)
+
 1. To get the new scans to the virtual machine, they first have to be uploaded to a [google cloud bucket](https://console.cloud.google.com/storage/browser/pancdata?project=pancreasanalysis). The easiest manner is to drag the files to the bucket. Continue when the upload is complete. PIC
+
 1. Connect to the VM by following step 1 - 7 from section 1.1
 
 1. When connected to the virtual machine by means of `screen` run the following commands:
