@@ -48,7 +48,7 @@ Scans generated in the clinic are saved as DICOM files and contain personal pati
 
 When more data is available, the network can be retrained with this larger dataset in order to improve segmentation performance. This section describes how the data should be formatted and where it should be stored for training of the network. The newly acquired data (DICOM) can be processed to `.nii` in a similar manner as processing new scans described in section 1.2, however without compression (no tick at compress in step 6). When the new data has been converted to `.nii` the following steps are to be followed:
 
-1. data in bucket
+1. data in bucket \
 ![](https://github.com/BartTh/pancreasread/blob/master/images/bucket.JPG)
 1. screen
 1. gsutil to folder
