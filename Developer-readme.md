@@ -44,6 +44,6 @@ Note: other zones are possible for usage of Tesla P100 GPUs, however us zones do
 	pip3 install sklearn \  
 	pip3 install tensorflow-gpu==1.4
 
-9. SETUP nginx, gunicorn
+9. Setup the a proxy server by means of nginx and install gunicorn to handle the flask app. A tutorial of how to install nginx and gunicorn can be found [here](https://www.youtube.com/watch?v=kDRRtPO0YPA).
 
 10. Copy folder `HULK/HJHUISMAN/pancreasread` from the hulk disk
