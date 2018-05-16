@@ -25,15 +25,13 @@ PIC
 ![](https://github.com/BartTh/pancreasread/blob/master/images/sshConnect.png)
 
 1. When the command line interface appears (linux) type the following: \
-  > screen
-
 ![](https://github.com/BartTh/pancreasread/blob/master/images/screenStart.png)
 
+  > screen
 8. Press spacebar to clear the screen help and type: \
+![](https://github.com/BartTh/pancreasread/blob/master/images/gunicornStart.png)
+
   > cd flask_app; gunicorn -t 400 hello:app
-
-[](https://github.com/BartTh/pancreasread/blob/master/images/gunicornStart.png)
-
 9. Close the command line interface, confirm exit when prompt appears \
 ![](https://github.com/BartTh/pancreasread/blob/master/images/sshClose.png)
 
