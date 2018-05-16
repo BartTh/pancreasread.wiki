@@ -35,7 +35,7 @@ PIC
 9. Close the command line interface, confirm exit when prompt appears \
 ![](https://github.com/BartTh/pancreasread/blob/master/images/sshClose.png)
 
-10. Navigate to the external IP address by clicking `external address` left of SSH mentioned in step 4 \ 
+10. Navigate to the external IP address by **copying** the `external address` left of SSH mentioned in step 4  
 ![](https://github.com/BartTh/pancreasread/blob/master/images/ipConnect.png)
 
 11. Upload a scan that has been converted to the `.nii.gz` format (section 1.2)
