@@ -55,7 +55,7 @@ PIC
 
 1. When connected to the virtual machine by means of `screen` run the following commands:
 > gsutil -m cp -r gs://pancdata/labels/ data/newData/ \
-gsutil -m cp -r gs://pancdata/scans/ data/newData/ \
+gsutil -m cp -r gs://pancdata/scans/ data/newData/ 
 
 5. Both the scans and label files need specific names, scans are to be named `Scanxxxx.nii` and labels `Labelxxxx.nii`. A script to make this easier can be run by executing the following commands:
 > cd data; nano renameFilesInFolder.py \
@@ -64,10 +64,10 @@ gsutil -m cp -r gs://pancdata/scans/ data/newData/ \
 PIC
 
 7. When proper replacements of names have been entered, the script can be run by executing:
-> python3 renameFilesInFolder.py \
+> python3 renameFilesInFolder.py 
 
 8. To allow training of the network, the `.nii.gz` files have to be converted to `.npy`, this is achieved by running the following command:
-> python3 nii2npy.py \
+> python3 nii2npy.py 
 
 9. When conversion has finished, training of the network can commence. Primarily, tf-record files are created to guarantee efficient processing of data from the RAM to the GPU RAM. When this is finished, training will automatically start when running these commands:
 
