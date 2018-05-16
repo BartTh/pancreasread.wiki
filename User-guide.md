@@ -1,9 +1,9 @@
 Pancreasread user manual
 =====
 
-The user manual consists of two parts, acquiring access to the virtual machine, and converting a scan to the `.nii.gz` format
+The user manual consists of two parts, acquiring access to the virtual machine, converting a scan to the `.nii.gz` format and training a network from scratch
 
-1.1 Connect to the virtual machine (VM)
+1.1 Connecting to the virtual machine (VM)
 -----
 
 In order to use the pancreatic analysis tool there are certain steps to be followed:
@@ -16,17 +16,17 @@ In order to use the pancreatic analysis tool there are certain steps to be follo
 1. Connect to the virtual machine by clicking `SSH`
 1. When the command line interface appears (linux) type the following:
   > screen
-6. Press spacebar to clear the screen help and type:
+8. Press spacebar to clear the screen help and type:
   > cd flask_app;
   > gunicorn -t 400 hello:app
-7. Close the command line interface, confirm exit when prompt appears
-8. Navigate to the external IP address by clicking `external address` left of SSH mentioned in step 4
-9. Upload a scan that has been converted to the .nii.gz format
-10. When the upload is finished, press `Continue` to continue
-11. Go back to the main page when the last line reads 'RETURN TO MAIN PAGE AND PRESS VIEW'
-12. Press 'view' to view the segmentation visualization and volume estimation (cm^3)
-13. Adjust settings to preference
-14. Stop the instance by clicking on the three vertical dots to the far right of the instance name when finished
+9. Close the command line interface, confirm exit when prompt appears
+10. Navigate to the external IP address by clicking `external address` left of SSH mentioned in step 4
+11. Upload a scan that has been converted to the .nii.gz format
+12. When the upload is finished, press `Continue` to continue
+13. Go back to the main page when the last line reads 'RETURN TO MAIN PAGE AND PRESS VIEW'
+14. Press 'view' to view the segmentation visualization and volume estimation (cm^3)
+15. Adjust settings to preference
+16. Stop the instance by clicking on the three vertical dots to the far right of the instance name when finished
 
 1.2 Convert the scans to .nii.gz
 -----
@@ -46,18 +46,37 @@ Scans generated in the clinic are saved as DICOM files and contain personal pati
 1.3 Training the network from scratch
 -----
 
-When more data is available, the network can be retrained with this larger dataset in order to improve segmentation performance. This section describes how the data should be formatted and where it should be stored for training of the network. The newly acquired data (DICOM) can be processed to `.nii` in a similar manner as processing new scans described in section 1.2, however without compression (no tick at compress in step 6). When the new data has been converted to `.nii` the following steps are to be followed:
+When more data is available, the network can be retrained with this larger dataset in order to improve segmentation performance. This section describes how the data should be formatted and where it should be stored for training of the network. The newly acquired data (DICOM) can be processed to `.nii.gz` in a similar manner as processing new scans described in section 1.2. When the new data has been converted to `.nii.gz` the following steps are to be followed:
 
-1. data in bucket \
-![](https://github.com/BartTh/pancreasread/blob/master/images/bucket.JPG)
-1. screen
-1. gsutil to folder
-1. rename to proper name
-1. run the following commands consecutively:
+1. It is important that the new scans are ordered in a folder `scans` and `labels`, containing the scans and labels respectively. \
+PIC
+1. To get the new scans to the virtual machine, they first have to be uploaded to a [google cloud bucket](https://console.cloud.google.com/storage/browser/pancdata?project=pancreasanalysis). The easiest manner is to drag the files to the bucket. Continue when the upload is complete. PIC
+1. Connect to the VM by following step 1 - 7 from section 1.1
+
+1. When connected to the virtual machine by means of `screen` run the following commands:
+> gsutil -m cp -r gs://pancdata/labels/ data/newData/ \
+gsutil -m cp -r gs://pancdata/scans/ data/newData/ \
+
+5. Both the scans and label files need specific names, scans are to be named `Scanxxxx.nii` and labels `Labelxxxx.nii`. A script to make this easier can be run by executing the following commands:
+> cd data; nano renameFilesInFolder.py \
+
+6. The script that is open now allows for changing of the names in the folders `labels` and `scans`, depending on the names of the files some changes have to be made.
+PIC
+
+7. When proper replacements of names have been entered, the script can be run by executing:
+> python3 renameFilesInFolder.py \
+
+8. To allow training of the network, the `.nii.gz` files have to be converted to `.npy`, this is achieved by running the following command:
+> python3 nii2npy.py \
+
+9. When conversion has finished, training of the network can commence. Primarily, tf-record files are created to guarantee efficient processing of data from the RAM to the GPU RAM. When this is finished, training will automatically start when running these commands:
+
 > python3 ~/igor2/bin/cumed-build-tfrecords ~/data/MULTI_metadata.json ~/results/tfrecords --dimension 16 64 64 --channel CT --num-instances 3000 --num-classes 2; python3 ~/igor2/bin/create-folds ~/results/tfrecords/metadata.json ~/results/tfrecords/metadata ~/results/antwoord/ --hyperparameters ~/data/cumed-hyperparameters.json --num-folds 5; python3 ~/igor2/bin/cumed-train ~/results/tfrecords/metadata.fold-01.json --save-interval 2000
-5. Open a new screen window (Ctrl + a, then c) and run:
+
+10. Open a new screen window (Ctrl + a, then c) and run:
 > tensorboard --logdir=/home/bartrthomson/results/antwoord/fold-01/tensorboard --port 6006
-6. Navigate to the external ip-address:6006
+
+11. Navigate to the external ip-address:6006
 
 
 
