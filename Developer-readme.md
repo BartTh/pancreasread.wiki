@@ -8,8 +8,8 @@ In order to run a virtual machine on the google cloud platform the following ste
 2. Navigate to compute engine
 3. Create an instance with the following specs:
       - Zone: us-east1-d 
-      - 1 vCPU
-      - 4 GB RAM
+      - 2 vCPU
+      - 15 GB RAM
       - 1 NVIDIA Tesla K80
       - Ubuntu 16.04 as boot disk
       - Allow HTTP & HTTPS traffic
@@ -35,7 +35,8 @@ Note: other zones are possible for usage of Tesla P100 GPUs, however us zones do
 	> sudo apt-get install python-dev python3-pip libcupti-dev \
 
 8. Install other libraries necessary 
-	> pip3 install click \ 
+	> pip3 install shelljob
+        pip3 install click \ 
 	pip3 install numpy \  
 	pip3 install SimpleITK  \
 	pip3 install scikit-image \ 
