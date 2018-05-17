@@ -103,7 +103,7 @@ Depending on the names of the scans and labels alterations have to be made. In t
 
 8. When conversion has finished, training of the network can commence. Primarily, tf-record files are created to guarantee efficient processing of data from the RAM to the GPU RAM. When this is finished, training will automatically start when running these commands:
 
-> python3 ~/igor2/bin/cumed-build-tfrecords ~/data/newData/PANCREAS_metadata.json ~/results/tfrecords --dimension 16 64 64 --channel CT --num-instances 3000 --num-classes 2; python3 ~/igor2/bin/create-folds ~/results/tfrecords/metadata.json ~/results/tfrecords/metadata ~/results/antwoord/ --hyperparameters ~/data/cumed-hyperparameters.json --num-folds 5; python3 ~/igor2/bin/cumed-train ~/results/tfrecords/metadata.fold-01.json --save-interval 2000
+> python3 ~/igor2/bin/cumed-build-tfrecords ~/data/newData/PANCREAS_metadata.json ~/results/tfrecords --dimension 16 64 64 --channel CT --num-instances 5000 --num-classes 2; python3 ~/igor2/bin/create-folds ~/results/tfrecords/metadata.json ~/results/tfrecords/metadata ~/results/antwoord/ --hyperparameters ~/data/cumed-hyperparameters.json --num-folds 5; python3 ~/igor2/bin/cumed-train ~/results/tfrecords/metadata.fold-01.json --save-interval 2000
 
 9. Open a new screen window (Ctrl + a, then c) and run:
 > tensorboard --logdir=~/results/antwoord/fold-01/tensorboard --port 6006
