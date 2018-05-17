@@ -18,6 +18,8 @@ Note: other zones are possible for usage of Tesla P100 GPUs, however us zones do
 
 4. When continuing with a pre configured image one can still adjust the persistent disk size to the required size by editing the instance when finished with basic configuration.
 
+When wanting to rebuild the setup from scratch, continue with the following:
+
 5. Navigate to  https://developer.nvidia.com/cuda-downloads and install CUDA 8.0:
       > sudo dpkg -i cuda-repo-ubuntu1604-8-0-local-ga2_8.0.61-1_amd64.deb\
       sudo apt-get update\
