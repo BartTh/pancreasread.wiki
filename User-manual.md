@@ -105,7 +105,7 @@ Depending on the names of the scans and labels alterations have to be made. In t
 
 > python3 ~/igor2/bin/cumed-build-tfrecords ~/data/newData/PANCREAS_metadata.json ~/results/tfrecords --dimension 16 64 64 --channel CT --num-instances 5000 --num-classes 2; python3 ~/igor2/bin/create-folds ~/results/tfrecords/metadata.json ~/results/tfrecords/metadata ~/results/antwoord/ --hyperparameters ~/data/cumed-hyperparameters.json --num-folds 5; python3 ~/igor2/bin/cumed-train ~/results/tfrecords/metadata.fold-01.json --save-interval 2000
 
-9. Open a new screen window (Ctrl + a, then c) and run:
+9. Open a new screen window (`Ctrl + a`, then c) and run in the new window:
 > tensorboard --logdir=~/results/antwoord/fold-01/tensorboard --port 6006
 
-10. Navigate to the external ip-address:6006 (section 1.1, step 10, in this example `http://35.231.67.46:6006`) in the Google chrome browser to view the TensorBoard progress
+10. Navigate to the external ip-address:6006 (section 1.1, step 10, in this example `http://35.231.67.46:6006`) in the Google chrome browser to view the TensorBoard progress (can take a while, since the tf-record files from step 8 have to be created first).
