@@ -1,6 +1,3 @@
-User manual
-=====
-
 The user manual consists of two parts, acquiring access to the virtual machine, converting a scan to the `.nii.gz` format and training a network from scratch
 
 1.1 Connecting to the virtual machine (VM)
