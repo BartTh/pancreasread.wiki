@@ -10,13 +10,11 @@ In order to use the pancreatic analysis tool there are certain steps to be follo
 1. Login to the [google cloud platform](https://console.cloud.google.com/compute/) with the pancreasanalyse account 
 
 1. Start the instance by clicking on the three vertical dots to the far right of the instance name \
-PIC
 
 1. Click the option `Begin` from the drop down menu that appears \
-PIC
+![](https://github.com/BartTh/pancreasread/blob/master/images/startInstanceBegin.png)
 
 1. Wait for the virtual machine to be ready \
-PIC
 
 1. Connect to the virtual machine by clicking `SSH` \
 ![](https://github.com/BartTh/pancreasread/blob/master/images/sshConnect.png)
