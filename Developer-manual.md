@@ -1,7 +1,3 @@
-
-# Pancreasread
-HTML5 and Javascript based webApp for automatic pancreas segmentation.
-
 In order to run a virtual machine on the google cloud platform the following steps need to be followed:
 
 1. Create a project with automatic billing to acquire GPU access
