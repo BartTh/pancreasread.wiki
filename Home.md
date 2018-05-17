@@ -1,7 +1,7 @@
 Relevance of pancreatic imaging
 =====
 
-The close parallel between disease incidence and mortality highlights the poor prognosis associated with pancreatic cancer `1` \cite{siegel2014cancer}. The prevalence was 2098 in 2017 and 5-year survival in the Netherlands remains as low as 9\% in patients with pancreatic cancer `2` \cite{nlKankerregistratie}. Worldwide the incidence ranges from 1 to 10 cases per 100,000 people for all types of pancreatic cancer, 85\% of which are adenocarcinomas `3` \cite{ryan2014pancreatic}. The late stage at which patients are diagnosed is perhaps the most important factor underlying the low survival rate. Development of the disease is often asymptomatic until development into an advanced stage, of which 20\% is feasible for initial resection `4` \cite{gillen2010preoperative}. Potentially curative resection often leads to recurrence `5` \cite{siegel2014cancer}. Poor chemo- and radiotherapy response, early recurrence and metastasis is supported by the tumor biology of pancreatic cancer. Distant metastases complicate 90\% of pancreatic cancer cases according to autopsy series `6` \cite{kamisawa1995hematogenous}. Family history of pancreatic cancer `7` \cite{hruban2010update}, a personal history of smoking `8` \cite{iodice2008tobacco}, chronic pancreatitis `9` \cite{raimondi2010pancreatic} and diabetes mellitus `10,11` \cite{bosetti2014diabetes,sah2013new} have been identified as risk factors for pancreatic cancer.
+The close parallel between disease incidence and mortality highlights the poor prognosis associated with pancreatic cancer `1`. The prevalence was 2098 in 2017 and 5-year survival in the Netherlands remains as low as 9\% in patients with pancreatic cancer `2`. Worldwide the incidence ranges from 1 to 10 cases per 100,000 people for all types of pancreatic cancer, 85\% of which are adenocarcinomas `3`. The late stage at which patients are diagnosed is perhaps the most important factor underlying the low survival rate. Development of the disease is often asymptomatic until development into an advanced stage, of which 20\% is feasible for initial resection `4`. Potentially curative resection often leads to recurrence `1`. Poor chemo- and radiotherapy response, early recurrence and metastasis is supported by the tumor biology of pancreatic cancer. Distant metastases complicate 90\% of pancreatic cancer cases according to autopsy series `5`. Family history of pancreatic cancer `6`, a personal history of smoking `7`, chronic pancreatitis `8` and diabetes mellitus `9, 10` have been identified as risk factors for pancreatic cancer.
 
 Deep learning
 -----
@@ -24,3 +24,35 @@ Discussion
 This project focused on construction of an application that would bring deep learning one step closer to the clinic. The result is a simple web interface which allows usage on the native clients in a hospital. Pre processing of the data solely requires Matlab, which is available in the hospital software environment. With automatic segmentation of the pancreas volume as an example and proof of concept, a lot of work remains before it can be clinically implemented.
 
 Recommendations for clinical implementation are multi fold. The algorithm that processes the uploaded scan directly determines efficiency and acceptance of this tool. Thus replacement of the current CUMED network can greatly enhance clinical acceptability. Furthermore, user experience can be improved by allowing the user to upload multiple files at the same time instance. When the DICOM files have been anonymized sufficiently, one could this about uploading the DICOM files directly, taking away the burden of conversion on the local client.
+
+References
+-----
+
+[1] Rebecca Siegel, Jiemin Ma, Zhaohui Zou, and Ahmedin Jemal. Cancer statistics, 2014.
+CA: a cancer journal for clinicians, 64(1):9–29, 2014.
+[2] Nederlandse Kankerregistratie beheerd door IKNL 
+c March 2018.
+[3] David P Ryan, Theodore S Hong, and Nabeel Bardeesy. Pancreatic adenocarcinoma.
+New England Journal of Medicine, 371(11):1039–1049, 2014.
+[4] Sonja Gillen, Tibor Schuster, Christian Meyer Zum Büschenfelde, Helmut Friess, and
+Jörg Kleeff. Preoperative/neoadjuvant therapy in pancreatic cancer: a systematic
+review and meta-analysis of response and resection percentages. PLoS medicine,
+7(4):e1000267, 2010.
+[5] Terumi Kamisawa, Tomoaki Isawa, Morio Koike, Kouji Tsuruta, and Atsutake
+Okamoto. Hematogenous metastases of pancreatic ductal carcinoma. Pancreas,
+11(4):345–349, 1995.
+[6] Ralph H Hruban, Marcia Canto, Michael Goggins, Richard Schulick, and Alison P
+Klein. Update on familial pancreatic cancer. Advances in surgery, 44:293, 2010.
+[7] Simona Iodice, Sara Gandini, Patrick Maisonneuve, and Albert B Lowenfels. Tobacco
+and the risk of pancreatic cancer: a review and meta-analysis. Langenbeck’s archives of
+surgery, 393(4):535–545, 2008.
+[8] Sara Raimondi, Albert B Lowenfels, Antonio M Morselli-Labate, Patrick Maisonneuve,
+and Raffaele Pezzilli. Pancreatic cancer in chronic pancreatitis; aetiology, incidence, and
+early detection. Best practice & research Clinical gastroenterology, 24(3):349–358, 2010.
+[9] C Bosetti, V Rosato, D Li, D Silverman, Gloria M Petersen, PM Bracci, RE Neale, J Muscat,
+K Anderson, S Gallinger, et al. Diabetes, antidiabetic medications, and pancreatic
+cancer risk: an analysis from the international pancreatic cancer case-control consortium.
+Annals of oncology, 25(10):2065–2072, 2014.
+[10] Raghuwansh P Sah, Sajan Jiv Singh Nagpal, Debabrata Mukhopadhyay, and Suresh T
+Chari. New insights into pancreatic cancer-induced paraneoplastic diabetes. Nature
+Reviews Gastroenterology and Hepatology, 10(7):423, 2013.
