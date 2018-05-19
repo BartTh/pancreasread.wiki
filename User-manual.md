@@ -46,6 +46,7 @@ In order to use the pancreatic analysis tool there are certain steps to be follo
 ![](https://github.com/BartTh/pancreasread/blob/master/images/interfaceUpload2.png)
 
 15. Adjust settings to preference
+![](https://github.com/BartTh/pancreasread/blob/master/images/interfaceView.png)
 
 16. **Stop the instance** by clicking on the three vertical dots to the far right of the instance name when finished, otherwise costs are calculated!
 
